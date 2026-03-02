@@ -1,0 +1,19 @@
+# ─────────────────────────────────────────────────────────────
+# user-service.yml → Sadece User Microservice'in config'i
+# GitHub repo: microservice-configs/config/user-service.yml
+# Servis adı spring.application.name=user-service ile eşleşmeli
+# ─────────────────────────────────────────────────────────────
+
+server:
+  port: 8082
+
+spring:
+  data:
+    mongodb:
+      uri: mongodb://${MONGO_USER:admin}:${MONGO_PASSWORD:admin}@${MONGO_HOST:mongodb}:27017/userdb?authSource=admin
+      auto-index-creation: true
+
+logging:
+  level:
+    com.example.user: DEBUG
+    org.springframework.data.mongodb: WARN

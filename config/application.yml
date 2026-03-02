@@ -1,0 +1,24 @@
+# ─────────────────────────────────────────────────────────────
+# application.yml → Tüm servislerin okuyacağı ORTAK config
+# GitHub repo: microservice-configs/config/application.yml
+# ─────────────────────────────────────────────────────────────
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, refresh
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  level:
+    root: INFO
+
+# JWT secret tüm servislerde aynı olmalı
+jwt:
+  secret: bXlTdXBlclNlY3JldEtleVRoYXRJc0F0TGVhc3Q2NEJ5dGVzTG9uZ0ZvckpXVA==
+  expiration: 86400000

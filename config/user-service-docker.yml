@@ -1,0 +1,8 @@
+# ─────────────────────────────────────────────────────────────
+# user-service-docker.yml → Docker ortamına özel config
+# ─────────────────────────────────────────────────────────────
+
+spring:
+  data:
+    mongodb:
+      uri: mongodb://admin:admin@mongodb:27017/userdb?authSource=admin
